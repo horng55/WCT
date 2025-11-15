@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - RUPP Payment Tracking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            background: #f4f4f9;
+            color: #333;
+        }
+
+        .about-header {
+            background: linear-gradient(135deg, #003366, #4583D9);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .about-header h1 {
+            margin: 0;
+            font-size: 36px;
+            letter-spacing: 1px;
+        }
+
+        .about-header p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .about-section {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            color: #003366;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .section-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            padding: 25px;
+            flex: 1 1 250px;
+            max-width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin: 10px 0;
+            color: #003366;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        @media (max-width: 768px) {
+            .section-content {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="about-header">
+        <h1>About RUPP Payment Tracking</h1>
+        <p>Streamlining university payments with efficiency and transparency</p>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="about-section">
+        <h2 class="section-title">Our Mission & Vision</h2>
+        <div class="section-content">
+            <div class="card">
+                <img src="/mission.jpg" alt="Mission Icon">
+                <h3>Our Mission</h3>
+                <p>To provide a simple, secure, and efficient payment tracking system for students, faculty, and administration at RUPP.</p>
+            </div>
+            <div class="card">
+                <img src="/vision.avif" alt="Vision Icon">
+                <h3>Our Vision</h3>
+                <p>To become the most reliable digital platform for managing payments at universities, ensuring transparency and user convenience.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team -->
+    <div class="about-section">
+        <h2 class="section-title">Meet the Team</h2>
+        <div class="section-content">
+            <div class="card">
+                <img src="/ki" alt="Team Member">
+                <h3>Nam Kimhorng</h3>
+                <p>Project Lead & Developer</p>
+            </div>
+            <div class="card">
+                <img src="/ch.jfif" alt="Team Member">
+                <h3>Chin Socheata</h3>
+                <p>UI/UX Designer</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

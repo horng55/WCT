@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Register Payment - RUPP Payment Tracking</title>
+        <style>
+            :root{ --accent:#28527a; --accent-2:#58a4b0; --bg:#f3f6f8; --card:#fff; --muted:#566270 }
+            html,body{ height:100%; margin:0; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; background:var(--bg); color:#222 }
+            .container{ max-width:880px; margin:36px auto; background:var(--card); padding:28px; border-radius:10px; box-shadow:0 8px 24px rgba(15,23,42,0.06) }
+            h1{ color:var(--accent); margin:0 0 6px }
+            p.lead{ color:var(--muted); margin:0 0 18px }
+
+            form{ display:grid; gap:12px }
+            .row{ display:flex; gap:12px }
+            .col{ flex:1 }
+            label{ display:block; font-weight:600; margin-bottom:6px; color:#2b3b4a }
+            input[type="text"], input[type="date"], input[type="number"], select{ width:100%; padding:10px 12px; border-radius:8px; border:1px solid #d6dfe6; box-sizing:border-box }
+            .small{ font-size:0.9rem; color:var(--muted) }
+            .actions{ display:flex; gap:10px; margin-top:8px }
+            .btn{ padding:10px 14px; border-radius:8px; border:none; cursor:pointer; font-weight:600 }
+            .btn-primary{ background:var(--accent); color:#fff }
+            .btn-ghost{ background:transparent; color:var(--accent); border:1px solid var(--accent) }
+            .hint{ font-size:0.9rem; color:var(--muted) }
+
+            .success{ background:#eafaf1; border:1px solid #bfe7cb; padding:12px; border-radius:8px; color:#1b7a43 }
+
+            footer{ text-align:center; color:var(--muted); font-size:0.9rem; margin-top:18px }
+
+            @media (max-width:700px){ .row{ flex-direction:column } }
+        </style>
+    </head>
+    <body>
+        <main class="container">
+            <h1>Student Form </h1>
+            <p class="lead">Fill the form below to register a payment submission. After submitting, an admin will verify your payment using the bank-provided transaction code.</p>
+
+            <form id="paymentForm" autocomplete="off">
+                <div class="row">
+                    <div class="col">
+                        <label for="fullName">Full name</label>
+                        <input id="fullName" name="fullName" type="text" required placeholder="e.g. Nam Kimhorng">
+                    </div>
+
+                    <div class="col">
+                        <label for="sex">Sex</label>
+                        <select id="sex" name="sex" required>
+                            <option value="">e.g. Female </option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Prefer Not To Say</option>
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label for="dob">Date of birth</label>
+                        <input id="dob" name="dob" type="date" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col">
+                        <label for="currentYear">Current year</label>
+                        <select id="currentYear" name="currentYear" required>
+                            <option value="">Select year</option>
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                        </select>
+                    </div>
+                    
+                    
+                        <div class="col">
+                            <label for="payforYear">Pay For Year </label>
+                            <select id="payforYear" name="payforYear" required>
+                                <option value="">Select year</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <label for="semester">Pay for semester</label>
+                        <select id="semester" name="semester" required>
+                            <option value="">Select semester</option>
+                            <option value="Semester 1">Semester 1</option>
+                            <option value="Semester 2">Semester 2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col">
+                        <label for="academicYear">Academic year </label>
+                        <input id="academicYear" name="academicYear" type="text" required placeholder="2025-2026">
+                    </div>
+                    <div class="col">
+                        <label for="amount">Amount to pay (USD)</label>
+                        <input id="amount" name="amount" type="number" min="0" step="0.01" required placeholder="e.g. 300">
+                    </div>
+                </div>
+
+                        <div>
+                            <label for="bankReceipt">Upload bank transaction screenshot / receipt</label>
+                            <input id="bankReceipt" name="bankReceipt" type="file" accept="image/*" required>
+                            <div class="small">Upload a screenshot or image file from the bank showing the transaction/reference so we can verify the payment.</div>
+                        </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">Submit Payment</button>
+                    
+                </div>
+            </form>
+
+            <div id="result" style="margin-top:14px"></div>
+
+            <footer>
+                <div>After you submit, the admin will review and update the submission status.</div>
+            </footer>
+        </main>
+
+        <script>
+            // Simple client-side flow storing submissions in localStorage under 'rup_submissions'
+            const form = document.getElementById('paymentForm');
+            const result = document.getElementById('result');
+            const suggestBtn = document.getElementById('suggestFee');
+            const clearBtn = document.getElementById('clearForm');
+
+            function loadSubmissions(){
+                try{ return JSON.parse(localStorage.getItem('rup_submissions')||'[]') }catch(e){ return [] }
+            }
+            function saveSubmissions(list){ localStorage.setItem('rup_submissions', JSON.stringify(list)) }
+
+            suggestBtn.addEventListener('click', ()=>{
+                const sem = document.getElementById('semester').value;
+                const year = document.getElementById('currentYear').value;
+                let suggested = 0;
+                
+                document.getElementById('amount').value = suggested || '';
+            });
+
+            clearBtn.addEventListener('click', ()=>{ form.reset(); result.innerHTML=''; });
+
+                    form.addEventListener('submit', (e)=>{
+                        e.preventDefault();
+
+                        const values = {
+                            fullName: form.fullName.value.trim(),
+                            dob: form.dob.value,
+                            currentYear: form.currentYear.value,
+                            semester: form.semester.value,
+                            academicYear: form.academicYear.value.trim(),
+                            amount: parseFloat(form.amount.value) || 0
+                        };
+
+                        // basic validation for text fields
+                        if(!values.fullName || !values.dob || !values.currentYear || !values.semester || !values.academicYear){
+                            result.innerHTML = '<div class="success" style="background:#fff4f0;border-color:#f3c2b6;color:#8a2b0f">Please fill all required fields.</div>';
+                            return;
+                        }
+
+                        const fileInput = document.getElementById('bankReceipt');
+                        const file = fileInput.files && fileInput.files[0];
+                        if(!file){
+                            result.innerHTML = '<div class="success" style="background:#fff4f0;border-color:#f3c2b6;color:#8a2b0f">Please upload a receipt image.</div>';
+                            return;
+                        }
+
+                        // Read image as Data URL and then save
+                        const reader = new FileReader();
+                        reader.onload = function(ev){
+                            const receiptDataUrl = ev.target.result;
+
+                            const data = {
+                                id: 'sub_' + Date.now() + '_' + Math.floor(Math.random()*9000+1000),
+                                fullName: values.fullName,
+                                dob: values.dob,
+                                currentYear: values.currentYear,
+                                semester: values.semester,
+                                academicYear: values.academicYear,
+                                amount: values.amount,
+                                receipt: receiptDataUrl,
+                                status: 'pending',
+                                createdAt: new Date().toISOString()
+                            };
+
+                            const list = loadSubmissions();
+                            list.push(data);
+                            saveSubmissions(list);
+
+                            result.innerHTML = `<div class="success">Submission received. Reference ID: <strong>${data.id}</strong><br>Status: <strong>${data.status}</strong>. An admin will verify your payment shortly.</div>`;
+                            form.reset();
+                        };
+                        reader.onerror = function(){
+                            result.innerHTML = '<div class="success" style="background:#fff4f0;border-color:#f3c2b6;color:#8a2b0f">Failed to read the uploaded file. Try a different image.</div>';
+                        };
+                        reader.readAsDataURL(file);
+                    });
+        </script>
+    </body>
+</html>

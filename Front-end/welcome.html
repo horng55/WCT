@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome — RUPP Payment Tracking</title>
+  </head>
+  <body style="margin:0;font-family:Inter, 'Lucida Sans', Verdana, sans-serif;background:linear-gradient(180deg,#eef8fb 0%,#f7fbfc 60%);color:#072;">
+    <div style="max-width:1100px;margin:32px auto;padding:20px;">
+      <!-- Header with logo and nav -->
+      <header style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <img id="logoImg" src="" alt="RUPP logo" style="width:56px;height:56px;border-radius:8px;object-fit:contain;border:2px solid #d8c38c;background:#fff;padding:6px;display:none">
+          <div id="logoPlaceholder" style="width:56px;height:56px;border-radius:8px;background:#0b3a5f;display:flex;align-items:center;justify-content:center;color:#f3e3b0;font-weight:800">R</div>
+          <div style="display:flex;flex-direction:column">
+            <div style="font-weight:800;color:#08263f;font-size:1.05rem">Royal University of Phnom Penh</div>
+            <div style="color:#b28e3a;font-weight:700;font-size:0.9rem">Payment Tracking</div>
+          </div>
+        </div>
+
+        <nav style="margin-left:auto;display:flex;gap:12px;align-items:center">
+          <a href="home.html" style="text-decoration:none;color:#08263f;padding:8px 10px;border-radius:8px">Home</a>
+          <a href="getstart.html" style="text-decoration:none;color:#08263f;padding:8px 10px;border-radius:8px">Register</a>
+          <a href="getstart_admin.html" style="text-decoration:none;color:#08263f;padding:8px 10px;border-radius:8px">Admin</a>
+        </nav>
+      </header>
+
+      <!-- Hero area -->
+      <main style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+        <section style="flex:1;min-width:320px;background:#fff;border-radius:12px;padding:28px;box-shadow:0 12px 30px rgba(6,30,44,0.06);">
+          <h1 style="margin:0 0 10px;color:#072b48;font-size:1.8rem;">Welcome to RUPP Payment Tracking System</h1>
+          <p style="margin:0 0 18px;color:#6b7b83;font-size:1.05rem">Easily track and manage your student payments and transactions.</p>
+
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <a href="getstart.html" style="background:#0b3a5f;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:0 10px 24px rgba(11,58,95,0.12)">Get Started</a>
+            <button id="uploadLogoBtn" style="padding:10px 12px;border-radius:8px;border:1px solid #e6e6e6;background:#fff;cursor:pointer">Upload Logo</button>
+            <input id="logoFile" type="file" accept="image/*" style="display:none">
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <div style="background:#fff7e6;border-left:4px solid #caa84b;padding:10px;border-radius:8px;min-width:160px">
+              <div style="font-weight:800;color:#072b48">Secure</div>
+              <div style="color:#6b7b83">Encrypted records</div>
+            </div>
+            <div style="background:#f4f8ff;border-left:4px solid #2d5f86;padding:10px;border-radius:8px;min-width:160px">
+              <div style="font-weight:800;color:#072b48">Fast</div>
+              <div style="color:#6b7b83">Quick verifications</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screenshot/card area -->
+        <aside style="width:420px;max-width:100%;min-width:300px;">
+          <div style="background:linear-gradient(180deg,#fff,#fbfbfa);border-radius:12px;padding:16px;box-shadow:0 12px 30px rgba(6,30,44,0.06);display:flex;flex-direction:column;gap:12px;align-items:center;">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+              <strong style="color:#072b48">Transaction preview</strong>
+              <small style="color:#9aa7b2">Upload screenshot</small>
+            </div>
+            <div id="screenshotWrap" style="width:100%;height:260px;border-radius:8px;background:linear-gradient(180deg,#f7f9fb,#ffffff);display:flex;align-items:center;justify-content:center;border:1px dashed #e6eef2;overflow:hidden;">
+              <img id="screenshotImg" src="" alt="screenshot" style="max-width:100%;max-height:100%;display:none;object-fit:contain">
+              <div id="screenshotPlaceholder" style="color:#9aa7b2;text-align:center;padding:12px">No screenshot uploaded<br><small style="color:#c0c8cc">(PNG, JPG, or PDF)</small></div>
+            </div>
+            <div style="width:100%;display:flex;gap:8px;justify-content:center">
+              <input id="screenshotFile" type="file" accept="image/*,application/pdf" style="display:none">
+              <button id="uploadScreenshotBtn" style="padding:10px 12px;border-radius:8px;border:1px solid #e6eef2;background:#fff;cursor:pointer">Upload screenshot</button>
+              <button id="clearScreenshot" style="padding:10px 12px;border-radius:8px;border:1px solid #e6eef2;background:transparent;cursor:pointer">Clear</button>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Footer -->
+      <footer style="margin-top:22px;text-align:center;color:#6b7b83;font-size:0.95rem">
+        © 2025 Royal University of Phnom Penh | Faculty of Engineering.
+      </footer>
+    </div>
+
+    <script>
+      const titleIn = document.getElementById('titleIn');
+      const textIn = document.getElementById('textIn');
+      const welcomeTitle = document.getElementById('welcomeTitle');
+      const welcomeText = document.getElementById('welcomeText');
+      const saveBtn = document.getElementById('saveBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const saveMsg = document.getElementById('saveMsg');
+
+      function loadWelcome(){
+        try{
+          const stored = JSON.parse(localStorage.getItem('rupp_welcome')||'null');
+          if(stored){ welcomeTitle.textContent = stored.title || welcomeTitle.textContent; welcomeText.textContent = stored.text || welcomeText.textContent; }
+        }catch(e){ /* ignore */ }
+      }
+
+      // handle logo upload
+      const logoFile = document.getElementById('logoFile');
+      const uploadLogoBtn = document.getElementById('uploadLogoBtn');
+      const logoImg = document.getElementById('logoImg');
+      const logoPlaceholder = document.getElementById('logoPlaceholder');
+
+      uploadLogoBtn.addEventListener('click', ()=> logoFile.click());
+      logoFile.addEventListener('change', (e)=>{
+        const f = e.target.files && e.target.files[0];
+        if(!f) return;
+        const r = new FileReader();
+        r.onload = (ev)=>{
+          const data = ev.target.result; localStorage.setItem('rupp_logo', data);
+          logoImg.src = data; logoImg.style.display = 'block'; logoPlaceholder.style.display = 'none';
+        };
+        r.readAsDataURL(f);
+      });
+
+      // handle screenshot upload
+      const screenshotFile = document.getElementById('screenshotFile');
+      const uploadScreenshotBtn = document.getElementById('uploadScreenshotBtn');
+      const screenshotImg = document.getElementById('screenshotImg');
+      const screenshotPlaceholder = document.getElementById('screenshotPlaceholder');
+      const screenshotWrap = document.getElementById('screenshotWrap');
+      const clearScreenshot = document.getElementById('clearScreenshot');
+
+      uploadScreenshotBtn.addEventListener('click', ()=> screenshotFile.click());
+      screenshotFile.addEventListener('change', (e)=>{
+        const f = e.target.files && e.target.files[0];
+        if(!f) return;
+        const r = new FileReader();
+        r.onload = (ev)=>{
+          const data = ev.target.result; localStorage.setItem('rupp_screenshot', data);
+          if(data.startsWith('data:image')){
+            screenshotImg.src = data; screenshotImg.style.display = 'block'; screenshotPlaceholder.style.display = 'none';
+          } else {
+            screenshotImg.style.display = 'none'; screenshotPlaceholder.innerHTML = `<a href="${data}" target="_blank">Open uploaded file</a>`;
+          }
+        };
+        r.readAsDataURL(f);
+      });
+
+      clearScreenshot.addEventListener('click', ()=>{ localStorage.removeItem('rupp_screenshot'); screenshotImg.src=''; screenshotImg.style.display='none'; screenshotPlaceholder.style.display='block'; screenshotPlaceholder.innerHTML='No screenshot uploaded<br><small style="color:#c0c8cc">(PNG, JPG, or PDF)</small>'; screenshotFile.value=''; });
+
+      // restore saved logo and screenshot on load
+      (function restoreAssets(){
+        try{
+          const logo = localStorage.getItem('rupp_logo');
+          if(logo){ logoImg.src = logo; logoImg.style.display='block'; logoPlaceholder.style.display='none'; }
+          const shot = localStorage.getItem('rupp_screenshot');
+          if(shot){
+            if(shot.startsWith('data:image')){ screenshotImg.src = shot; screenshotImg.style.display='block'; screenshotPlaceholder.style.display='none'; }
+            else { screenshotPlaceholder.innerHTML = `<a href="${shot}" target="_blank">Open uploaded file</a>`; }
+          }
+        }catch(e){ /* ignore */ }
+      })();
+
+      // load previous welcome text
+      loadWelcome();
+    </script>
+  </body>
+</html>

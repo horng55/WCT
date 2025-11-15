@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUPP Payment Tracking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /* ---------- GLOBAL ---------- */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #f6f8fb, #e6ecf3);
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            color: #002147;
+            margin-top: 30px;
+            font-size: 2.2em;
+            letter-spacing: 1px;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        nav {
+            background: linear-gradient(to right, #002147, #7a1b0c);
+            padding: 12px 0;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 10px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 22px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: #f0c040;
+            color: #002147;
+            transform: translateY(-3px);
+        }
+
+        nav ul li a i {
+            margin-right: 8px;
+        }
+
+        /* ---------- HERO IMAGE ---------- */
+        .banner {
+            position: relative;
+            text-align: center;
+            
+        }
+
+        .banner img {
+            width: 100%;
+            height: auto;
+            border-bottom: 5px solid #7a1b0c;
+            
+
+        }
+
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 25px 40px;
+            border-radius: 10px;
+            font-size: 1.4em;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background-color: #002147;
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+
+        footer span {
+            color: #f0c040;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.6em;
+            }
+            .banner-text {
+                font-size: 1.1em;
+                padding: 15px 25px;
+            }
+            nav ul {
+                flex-direction: column;
+            }
+            nav ul li {
+                margin: 8px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Royal University of Phnom Penh Payment Tracking</h1>
+
+    <!-- NAVIGATION BAR -->
+    <nav>
+        <ul>
+            <li><a href="/Front-end/home.html"><i class="fa fa-home"></i>Home</a></li>
+            <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
+            <li><a href="/Front-end/student-submittion.html"><i class="fa fa-file-text-o"></i>Student Submit Form</a></li>
+            <li><a href="/Front-end/contact.html"><i class="fa fa-phone"></i>Contact</a></li>
+            <li><a href="/Front-end/aboutus.html"><i class="fa fa-info-circle"></i>About Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO IMAGE / BANNER -->
+    <div class="banner">
+        <img src="/bb.avif" alt="banner">
+        <div class="banner-text">
+            <p>Track your payments securely and efficiently with RUPP’s online system.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 <span>Royal University of Phnom Penh</span> | Faculty of Engineering
+    </footer>
+</body>
+</html>   
