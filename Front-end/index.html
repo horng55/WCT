@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RUPP Payment Tracking</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
         /* ---------- GLOBAL ---------- */
@@ -25,9 +26,11 @@
         /* ---------- NAVBAR ---------- */
         nav {
             background: linear-gradient(to right, #002147, #7a1b0c);
-            padding: 12px 0;
+            padding: 12px 20px;
             box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
-            
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         nav ul {
@@ -63,7 +66,61 @@
             margin-right: 8px;
         }
 
-        /* ---------- HERO IMAGE ---------- */
+        /* User Status Section */
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            color: white;
+            font-size: 0.95em;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #f0c040;
+        }
+
+        .user-role {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+
+        .btn-login {
+            background-color: #f0c040;
+            color: #002147;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-login:hover {
+            background-color: #ffdb58;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
         .banner {
             position: relative;
             text-align: center;
@@ -106,6 +163,152 @@
             color: #f0c040;
         }
 
+        /* ---------- LOGIN MODAL ---------- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .login-modal {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 450px;
+            width: 90%;
+            animation: slideIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-modal h2 {
+            text-align: center;
+            color: #002147;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #002147;
+            border-bottom-color: #002147;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #002147;
+            box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #002147, #7a1b0c);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            border: 1px solid #f5c6cb;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 768px) {
             h1 {
@@ -115,11 +318,23 @@
                 font-size: 1.1em;
                 padding: 15px 25px;
             }
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
             nav ul {
                 flex-direction: column;
+                width: 100%;
             }
             nav ul li {
                 margin: 8px 0;
+            }
+            .user-section {
+                width: 100%;
+                justify-content: center;
+            }
+            .login-modal {
+                padding: 30px 20px;
             }
         }
     </style>
@@ -131,11 +346,13 @@
     <nav>
         <ul>
             <li><a href="/Front-end/home.html"><i class="fa fa-home"></i>Home</a></li>
-            <li><a href="#"><i class="fa fa-dashboard"></i>Dashboard</a></li>
-            <li><a href="/Front-end/student-submittion.html"><i class="fa fa-file-text-o"></i>Student Submit Form</a></li>
             <li><a href="/Front-end/contact.html"><i class="fa fa-phone"></i>Contact</a></li>
             <li><a href="/Front-end/aboutus.html"><i class="fa fa-info-circle"></i>About Us</a></li>
         </ul>
+
+        <div class="user-section" id="userSection">
+            <button class="btn-login" onclick="openLoginModal()"><i class="fa fa-sign-in"></i> Login</button>
+        </div>
     </nav>
 
     <!-- HERO IMAGE / BANNER -->
@@ -150,5 +367,189 @@
     <footer>
         © 2025 <span>Royal University of Phnom Penh</span> | Faculty of Engineering
     </footer>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-modal">
+            <button class="close-modal" onclick="closeLoginModal()">&times;</button>
+            <h2>Welcome to RUPP</h2>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchTab('student')">Student</button>
+                <button class="tab-btn" onclick="switchTab('admin')">Admin</button>
+            </div>
+
+            <!-- STUDENT LOGIN -->
+            <form id="studentForm" onsubmit="handleStudentLogin(event)">
+                <div class="form-group">
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" placeholder="e.g., ST001" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentEmail">Email</label>
+                    <input type="email" id="studentEmail" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentPassword">Password</label>
+                    <input type="password" id="studentPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-submit">Login as Student</button>
+            </form>
+
+            <!-- ADMIN LOGIN -->
+            <form id="adminForm" style="display: none;" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" placeholder="admin@rupp.edu.kh" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit" class="btn-submit">Login as Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize auth state
+        function checkAuthState() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (user) {
+                updateUserSection(user);
+            }
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('errorMessage').classList.remove('show');
+            document.getElementById('errorMessage').textContent = '';
+            resetForms();
+        }
+
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const forms = document.querySelectorAll('form[id$="Form"]');
+
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.style.display = 'none');
+
+            if (tab === 'student') {
+                tabs[0].classList.add('active');
+                document.getElementById('studentForm').style.display = 'block';
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('adminForm').style.display = 'block';
+            }
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('errorMessage');
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+        }
+
+        function handleStudentLogin(e) {
+            e.preventDefault();
+            const studentId = document.getElementById('studentId').value;
+            const email = document.getElementById('studentEmail').value;
+            const password = document.getElementById('studentPassword').value;
+
+            // Demo credentials
+            if (studentId === 'ST001' && email === 'student@rupp.edu.kh' && password === 'password123') {
+                const user = {
+                    id: studentId,
+                    email: email,
+                    name: 'Student User',
+                    role: 'student',
+                    loginTime: new Date().toLocaleString()
+                };
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                closeLoginModal();
+                // Redirect to student submission form
+                window.location.href = '/Front-end/student-submittion.html';
+            } else {
+                showError('Invalid Student ID, Email, or Password. Try ST001 / student@rupp.edu.kh / password123');
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            // Demo credentials
+            if (username === 'admin@rupp.edu.kh' && password === 'admin123') {
+                const user = {
+                    id: 'ADMIN001',
+                    username: username,
+                    name: 'Admin User',
+                    role: 'admin',
+                    loginTime: new Date().toLocaleString()
+                };
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateUserSection(user);
+                closeLoginModal();
+                alert('Welcome ' + user.name + '! You are now logged in as an Admin.');
+            } else {
+                showError('Invalid Admin Username or Password. Try admin@rupp.edu.kh / admin123');
+            }
+        }
+
+        function updateUserSection(user) {
+            const userSection = document.getElementById('userSection');
+            userSection.innerHTML = `
+                <div class="user-info">
+                    <div class="user-name">👤 ${user.name}</div>
+                    <div class="user-role">${user.role === 'admin' ? '🔐 Administrator' : '📚 Student'}</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            `;
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                location.reload();
+            }
+        }
+
+        function goToDashboard() {
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            if (!user) {
+                openLoginModal();
+                showError('Please login first to access the dashboard.');
+                return;
+            }
+            if (user.role === 'admin') {
+                window.location.href = '/Front-end/admin.html';
+            } else {
+                window.location.href = '/Front-end/student-dashboard.html';
+            }
+        }
+
+        function resetForms() {
+            document.getElementById('studentForm').reset();
+            document.getElementById('adminForm').reset();
+        }
+
+        // Close modal on outside click
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLoginModal();
+            }
+        });
+
+        // Check auth state on page load
+        window.addEventListener('load', function() {
+            checkAuthState();
+        });
+    </script>
 </body>
-</html>   
+</html>

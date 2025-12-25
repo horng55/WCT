@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Screenshot Verification</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <style>
+        :root {
+            --accent: #28527a;
+            --accent-2: #58a4b0;
+            --bg: #f3f6f8;
+            --card: #fff;
+            --muted: #566270;
+            --success: #1b7a43;
+            --warning: #d97706;
+            --danger: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: #222;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--accent);
+            color: white;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        header p {
+            margin: 5px 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--card);
+            border-right: 1px solid #e5e7eb;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: var(--muted);
+        }
+
+        .sidebar-item:hover {
+            background: var(--bg);
+            color: var(--accent);
+        }
+
+        .sidebar-item.active {
+            border-left-color: var(--accent);
+            background: #f0f4f8;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--accent);
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        /* Submission Cards */
+        .submission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .submission-card {
+            background: var(--card);
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .submission-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .submission-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--bg);
+            cursor: pointer;
+        }
+
+        .submission-info {
+            padding: 15px;
+        }
+
+        .submission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 16px;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+
+        .status-verified {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-approved {
+            background: #dcfce7;
+            color: var(--success);
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .submission-details {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .submission-details strong {
+            color: #333;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-verify {
+            flex: 1;
+            padding: 8px 12px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-verify:hover {
+            background: #15803d;
+        }
+
+        .btn-reject {
+            flex: 1;
+            padding: 8px 12px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-reject:hover {
+            background: #b91c1c;
+        }
+
+        .btn-view {
+            flex: 1;
+            padding: 8px 12px;
+            background: var(--accent-2);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-view:hover {
+            background: #3d8b97;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--accent);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .modal-details {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-modal {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-modal-approve {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-modal-approve:hover {
+            background: #15803d;
+        }
+
+        .btn-modal-reject {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-modal-reject:hover {
+            background: #b91c1c;
+        }
+
+        .btn-modal-cancel {
+            background: var(--bg);
+            color: var(--muted);
+            border: 1px solid #d6dfe6;
+        }
+
+        .btn-modal-cancel:hover {
+            background: #f0f4f8;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #d6dfe6;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card.pending {
+            border-left-color: var(--warning);
+        }
+
+        .stat-card.approved {
+            border-left-color: var(--success);
+        }
+
+        .stat-card.rejected {
+            border-left-color: var(--danger);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 0;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 5px 0 0;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+                display: flex;
+                overflow-x: auto;
+                padding: 0;
+            }
+
+            .sidebar-item {
+                padding: 12px 20px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                white-space: nowrap;
+            }
+
+            .sidebar-item.active {
+                border-left: none;
+                border-bottom-color: var(--accent);
+            }
+
+            .submission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .filter-row {
+                flex-direction: column;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>📊 Admin Dashboard</h1>
+        <p>Manage and verify student screenshot submissions</p>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-item active" onclick="switchSection('dashboard')">📈 Dashboard</div>
+            <div class="sidebar-item" onclick="switchSection('pending')">⏳ Pending Review</div>
+            <div class="sidebar-item" onclick="switchSection('approved')">✅ Approved</div>
+            <div class="sidebar-item" onclick="switchSection('rejected')">❌ Rejected</div>
+            <div class="sidebar-item" onclick="switchSection('all')">📋 All Submissions</div>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <h2>Dashboard Overview</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <p class="stat-value" id="totalCount">0</p>
+                        <p class="stat-label">Total Submissions</p>
+                    </div>
+                    <div class="stat-card pending">
+                        <p class="stat-value" id="pendingCount">0</p>
+                        <p class="stat-label">Pending Review</p>
+                    </div>
+                    <div class="stat-card approved">
+                        <p class="stat-value" id="approvedCount">0</p>
+                        <p class="stat-label">Approved</p>
+                    </div>
+                    <div class="stat-card rejected">
+                        <p class="stat-value" id="rejectedCount">0</p>
+                        <p class="stat-label">Rejected</p>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--accent); margin-top: 40px; margin-bottom: 20px;">Recent Pending Submissions</h3>
+                <div id="dashboardSubmissions"></div>
+            </section>
+
+            <!-- Pending Review Section -->
+            <section id="pending" class="section">
+                <h2>⏳ Pending Review</h2>
+                
+                <div class="filter-section">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Filter by Course:</label>
+                            <select id="courseFilter" onchange="applyFilters()">
+                                <option value="">All Courses</option>
+                                <option value="Math">Math</option>
+                                <option value="Science">Science</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="English">English</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="pendingSubmissions"></div>
+            </section>
+
+            <!-- Approved Section -->
+            <section id="approved" class="section">
+                <h2>✅ Approved Submissions</h2>
+                <div id="approvedSubmissions"></div>
+            </section>
+
+            <!-- Rejected Section -->
+            <section id="rejected" class="section">
+                <h2>❌ Rejected Submissions</h2>
+                <div id="rejectedSubmissions"></div>
+            </section>
+
+            <!-- All Submissions Section -->
+            <section id="all" class="section">
+                <h2>📋 All Submissions</h2>
+                
+                <div class="filter-section">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Filter by Status:</label>
+                            <select id="statusFilter" onchange="applyFilters()">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Filter by Course:</label>
+                            <select id="courseFilterAll" onchange="applyFilters()">
+                                <option value="">All Courses</option>
+                                <option value="Math">Math</option>
+                                <option value="Science">Science</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="English">English</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="allSubmissions"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal for Detailed View -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Submission Details</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <img id="modalImage" src="" alt="Screenshot" class="modal-image">
+            
+            <div class="modal-details" id="modalDetails"></div>
+
+            <div id="modalActions" class="modal-actions"></div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data from localStorage
+        let submissions = JSON.parse(localStorage.getItem('submissions')) || [];
+        let currentFilters = {};
+        let selectedSubmissionId = null;
+
+        // Sample data - Remove this after connecting to backend
+        function initializeSampleData() {
+            if (submissions.length === 0) {
+                submissions = [
+                    {
+                        id: 1,
+                        name: 'John Doe',
+                        studentId: 'ST001',
+                        email: 'john@example.com',
+                        course: 'Math',
+                        date: new Date().toLocaleDateString(),
+                        image: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P+/HgAFhAJ/wlseKgAAAABJRU5ErkJggg==',
+                        status: 'pending',
+                        notes: 'Payment verification screenshot'
+                    },
+                    {
+                        id: 2,
+                        name: 'Jane Smith',
+                        studentId: 'ST002',
+                        email: 'jane@example.com',
+                        course: 'Science',
+                        date: new Date().toLocaleDateString(),
+                        image: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P+/HgAFhAJ/wlseKgAAAABJRU5ErkJggg==',
+                        status: 'pending',
+                        notes: 'Enrollment proof'
+                    }
+                ];
+                saveSubmissions();
+            }
+        }
+
+        function saveSubmissions() {
+            localStorage.setItem('submissions', JSON.stringify(submissions));
+        }
+
+        function switchSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+
+            // Render appropriate content
+            if (sectionId === 'dashboard') {
+                renderDashboard();
+            } else if (sectionId === 'pending') {
+                renderPendingSubmissions();
+            } else if (sectionId === 'approved') {
+                renderApprovedSubmissions();
+            } else if (sectionId === 'rejected') {
+                renderRejectedSubmissions();
+            } else if (sectionId === 'all') {
+                renderAllSubmissions();
+            }
+        }
+
+        function renderDashboard() {
+            updateStats();
+            const pendingSubmissions = submissions.filter(s => s.status === 'pending').slice(0, 6);
+            
+            if (pendingSubmissions.length === 0) {
+                document.getElementById('dashboardSubmissions').innerHTML = '<div class="empty-state"><div class="empty-state-icon">✓</div><h3>No pending submissions</h3><p>All submissions have been reviewed!</p></div>';
+            } else {
+                document.getElementById('dashboardSubmissions').innerHTML = createSubmissionGrid(pendingSubmissions);
+            }
+        }
+
+        function updateStats() {
+            const total = submissions.length;
+            const pending = submissions.filter(s => s.status === 'pending').length;
+            const approved = submissions.filter(s => s.status === 'approved').length;
+            const rejected = submissions.filter(s => s.status === 'rejected').length;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('approvedCount').textContent = approved;
+            document.getElementById('rejectedCount').textContent = rejected;
+        }
+
+        function renderPendingSubmissions() {
+            const pending = submissions.filter(s => s.status === 'pending');
+            if (pending.length === 0) {
+                document.getElementById('pendingSubmissions').innerHTML = '<div class="empty-state"><div class="empty-state-icon">✓</div><h3>No pending submissions</h3><p>All submissions have been reviewed!</p></div>';
+            } else {
+                document.getElementById('pendingSubmissions').innerHTML = createSubmissionGrid(pending);
+            }
+        }
+
+        function renderApprovedSubmissions() {
+            const approved = submissions.filter(s => s.status === 'approved');
+            if (approved.length === 0) {
+                document.getElementById('approvedSubmissions').innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><h3>No approved submissions</h3><p>Approve submissions to see them here</p></div>';
+            } else {
+                document.getElementById('approvedSubmissions').innerHTML = createSubmissionGrid(approved);
+            }
+        }
+
+        function renderRejectedSubmissions() {
+            const rejected = submissions.filter(s => s.status === 'rejected');
+            if (rejected.length === 0) {
+                document.getElementById('rejectedSubmissions').innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><h3>No rejected submissions</h3><p>Rejected submissions will appear here</p></div>';
+            } else {
+                document.getElementById('rejectedSubmissions').innerHTML = createSubmissionGrid(rejected);
+            }
+        }
+
+        function renderAllSubmissions() {
+            const all = submissions;
+            if (all.length === 0) {
+                document.getElementById('allSubmissions').innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><h3>No submissions</h3><p>Student submissions will appear here</p></div>';
+            } else {
+                document.getElementById('allSubmissions').innerHTML = createSubmissionGrid(all);
+            }
+        }
+
+        function createSubmissionGrid(subs) {
+            return `<div class="submission-grid">
+                ${subs.map(sub => `
+                    <div class="submission-card">
+                        <img src="${sub.image}" alt="${sub.name}" class="submission-image" onclick="openModal(${sub.id})">
+                        <div class="submission-info">
+                            <div class="submission-header">
+                                <span class="student-name">${sub.name}</span>
+                                <span class="status-badge status-${sub.status}">${sub.status.charAt(0).toUpperCase() + sub.status.slice(1)}</span>
+                            </div>
+                            <div class="submission-details">
+                                <div><strong>ID:</strong> ${sub.studentId}</div>
+                                <div><strong>Course:</strong> ${sub.course}</div>
+                                <div><strong>Date:</strong> ${sub.date}</div>
+                            </div>
+                            <div class="action-buttons">
+                                ${sub.status === 'pending' ? `
+                                    <button class="btn-verify" onclick="approveSubmission(${sub.id})">Approve</button>
+                                    <button class="btn-reject" onclick="rejectSubmission(${sub.id})">Reject</button>
+                                ` : ''}
+                                <button class="btn-view" onclick="openModal(${sub.id})">View</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>`;
+        }
+
+        function openModal(submissionId) {
+            selectedSubmissionId = submissionId;
+            const submission = submissions.find(s => s.id === submissionId);
+            if (!submission) return;
+
+            document.getElementById('modalImage').src = submission.image;
+
+            const detailsHTML = `
+                <div class="detail-row">
+                    <span class="detail-label">Name:</span>
+                    <span class="detail-value">${submission.name}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Student ID:</span>
+                    <span class="detail-value">${submission.studentId}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Email:</span>
+                    <span class="detail-value">${submission.email}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Course:</span>
+                    <span class="detail-value">${submission.course}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Submission Date:</span>
+                    <span class="detail-value">${submission.date}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Notes:</span>
+                    <span class="detail-value">${submission.notes}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value"><span class="status-badge status-${submission.status}">${submission.status.charAt(0).toUpperCase() + submission.status.slice(1)}</span></span>
+                </div>
+            `;
+
+            document.getElementById('modalDetails').innerHTML = detailsHTML;
+
+            const actionsHTML = submission.status === 'pending' ? `
+                <button class="btn-modal btn-modal-approve" onclick="approveSubmission(${submission.id})">✓ Approve</button>
+                <button class="btn-modal btn-modal-reject" onclick="rejectSubmission(${submission.id})">✗ Reject</button>
+                <button class="btn-modal btn-modal-cancel" onclick="closeModal()">Cancel</button>
+            ` : `
+                <button class="btn-modal btn-modal-cancel" onclick="closeModal()">Close</button>
+            `;
+
+            document.getElementById('modalActions').innerHTML = actionsHTML;
+
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            selectedSubmissionId = null;
+        }
+
+        function approveSubmission(submissionId) {
+            const submission = submissions.find(s => s.id === submissionId);
+            if (submission) {
+                submission.status = 'paid';
+                saveSubmissions();
+                
+                // Update the corresponding rup_submissions record
+                const rupSubmissions = JSON.parse(localStorage.getItem('rup_submissions')) || [];
+                const rupSubmission = rupSubmissions.find(s => 
+                    s.fullName === submission.name && 
+                    s.academicYear === submission.date
+                );
+                if (rupSubmission) {
+                    rupSubmission.status = 'paid';
+                    localStorage.setItem('rup_submissions', JSON.stringify(rupSubmissions));
+                }
+                
+                closeModal();
+                renderDashboard();
+                alert(`✓ Payment from ${submission.name} has been verified as paid!`);
+            }
+        }
+
+        function rejectSubmission(submissionId) {
+            const submission = submissions.find(s => s.id === submissionId);
+            if (submission) {
+                submission.status = 'rejected';
+                saveSubmissions();
+                closeModal();
+                renderDashboard();
+                alert(`✗ Submission from ${submission.name} has been rejected.`);
+            }
+        }
+
+        function applyFilters() {
+            // This is a placeholder for filter functionality
+            renderAllSubmissions();
+        }
+
+        // Close modal on background click
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            initializeSampleData();
+            renderDashboard();
+        });
+    </script>
+</body>
+</html>

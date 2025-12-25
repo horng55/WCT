@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - RUPP Payment Tracking</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #f6f8fb, #e6ecf3);
+            color: #333;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to right, #002147, #7a1b0c);
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .user-role {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .btn-logout {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: white;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px 0;
+            overflow-y: auto;
+            box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .sidebar-item:hover {
+            background: #f5f5f5;
+            color: #002147;
+        }
+
+        .sidebar-item.active {
+            border-left-color: #002147;
+            background: #f0f4f8;
+            color: #002147;
+        }
+
+        .sidebar-item i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* Content Area */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #002147;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        /* Dashboard Overview */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #002147;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .stat-card.pending {
+            border-left-color: #f0ad4e;
+        }
+
+        .stat-card.approved {
+            border-left-color: #5cb85c;
+        }
+
+        .stat-card.rejected {
+            border-left-color: #d9534f;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #002147;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Submissions Section */
+        .submissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .submission-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .submission-card:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .submission-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .submission-content {
+            padding: 20px;
+        }
+
+        .submission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .submission-title {
+            font-weight: 600;
+            color: #002147;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .submission-date {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 12px;
+        }
+
+        .submission-notes {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        /* Form Section */
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #002147;
+            box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #002147, #7a1b0c);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+                display: flex;
+                overflow-x: auto;
+                padding: 0;
+                padding-bottom: 0;
+            }
+
+            .sidebar-item {
+                padding: 15px 20px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                white-space: nowrap;
+            }
+
+            .sidebar-item.active {
+                border-left: none;
+                border-bottom-color: #002147;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .submissions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .header-user {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .user-info {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>📚 Student Dashboard</h1>
+        <div class="header-user">
+            <div class="user-info" id="userInfo">
+                <div class="user-name">Student User</div>
+                <div class="user-role">📚 Student</div>
+            </div>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-item active" onclick="switchSection('overview')">
+                <i class="fa fa-dashboard"></i> Overview
+            </div>
+            <div class="sidebar-item" onclick="switchSection('submissions')">
+                <i class="fa fa-list"></i> My Submissions
+            </div>
+            <div class="sidebar-item" onclick="switchSection('submit')">
+                <i class="fa fa-upload"></i> New Submission
+            </div>
+            <div class="sidebar-item" onclick="switchSection('profile')">
+                <i class="fa fa-user"></i> My Profile
+            </div>
+        </nav>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Overview Section -->
+            <section id="overview" class="section active">
+                <h2>Dashboard Overview</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalSubmissions">0</div>
+                        <div class="stat-label">Total Submissions</div>
+                    </div>
+                    <div class="stat-card pending">
+                        <div class="stat-value" id="pendingCount">0</div>
+                        <div class="stat-label">Pending Review</div>
+                    </div>
+                    <div class="stat-card approved">
+                        <div class="stat-value" id="approvedCount">0</div>
+                        <div class="stat-label">Approved</div>
+                    </div>
+                    <div class="stat-card rejected">
+                        <div class="stat-value" id="rejectedCount">0</div>
+                        <div class="stat-label">Rejected</div>
+                    </div>
+                </div>
+
+                <h2 style="margin-top: 40px;">Recent Submissions</h2>
+                <div id="recentSubmissions"></div>
+            </section>
+
+            <!-- Submissions Section -->
+            <section id="submissions" class="section">
+                <h2>My Submissions</h2>
+                <div id="allSubmissions"></div>
+            </section>
+
+            <!-- New Submission Section -->
+            <section id="submit" class="section">
+                <h2>Submit New Screenshot</h2>
+                <div class="form-card">
+                    <form id="submissionForm" onsubmit="handleSubmission(event)">
+                        <div class="form-group">
+                            <label for="submissionType">Submission Type</label>
+                            <select id="submissionType" required>
+                                <option value="">Select type...</option>
+                                <option value="Payment Receipt">Payment Receipt</option>
+                                <option value="Enrollment Proof">Enrollment Proof</option>
+                                <option value="Course Certificate">Course Certificate</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="submissionCourse">Course</label>
+                            <select id="submissionCourse" required>
+                                <option value="">Select course...</option>
+                                <option value="Math">Math</option>
+                                <option value="Science">Science</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="English">English</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="submissionImage">Upload Screenshot</label>
+                            <input type="file" id="submissionImage" accept="image/*" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="submissionNotes">Notes (Optional)</label>
+                            <textarea id="submissionNotes" placeholder="Add any additional notes..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Submit Screenshot</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section">
+                <h2>My Profile</h2>
+                <div class="form-card">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="profileName" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Student ID</label>
+                        <input type="text" id="profileId" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="profileEmail" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <input type="text" id="profileRole" readonly value="Student">
+                    </div>
+                    <div class="form-group">
+                        <label>Member Since</label>
+                        <input type="text" id="profileDate" readonly>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        let userSubmissions = JSON.parse(localStorage.getItem('userSubmissions')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+        // Initialize
+        window.addEventListener('load', function() {
+            if (!currentUser || currentUser.role !== 'student') {
+                window.location.href = '/Front-end/index.html';
+                return;
+            }
+            
+            updateUserInfo();
+            updateStats();
+            renderRecentSubmissions();
+        });
+
+        function updateUserInfo() {
+            document.getElementById('userInfo').innerHTML = `
+                <div class="user-info">
+                    <div class="user-name">👤 ${currentUser.name}</div>
+                    <div class="user-role">📚 Student</div>
+                </div>
+            `;
+
+            document.getElementById('profileName').value = currentUser.name;
+            document.getElementById('profileId').value = currentUser.id;
+            document.getElementById('profileEmail').value = currentUser.email;
+            document.getElementById('profileDate').value = currentUser.loginTime || new Date().toLocaleDateString();
+        }
+
+        function updateStats() {
+            const total = userSubmissions.length;
+            const pending = userSubmissions.filter(s => s.status === 'pending').length;
+            const approved = userSubmissions.filter(s => s.status === 'approved').length;
+            const rejected = userSubmissions.filter(s => s.status === 'rejected').length;
+
+            document.getElementById('totalSubmissions').textContent = total;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('approvedCount').textContent = approved;
+            document.getElementById('rejectedCount').textContent = rejected;
+        }
+
+        function renderRecentSubmissions() {
+            const recent = userSubmissions.slice(-3).reverse();
+            
+            if (recent.length === 0) {
+                document.getElementById('recentSubmissions').innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><h3>No submissions yet</h3><p>Start by uploading your first screenshot</p></div>';
+            } else {
+                document.getElementById('recentSubmissions').innerHTML = createSubmissionGrid(recent);
+            }
+
+            document.getElementById('allSubmissions').innerHTML = userSubmissions.length === 0 
+                ? '<div class="empty-state"><div class="empty-icon">📋</div><h3>No submissions</h3><p>You haven\'t submitted any screenshots yet</p></div>'
+                : createSubmissionGrid(userSubmissions);
+        }
+
+        function createSubmissionGrid(submissions) {
+            return `<div class="submissions-grid">
+                ${submissions.map(sub => `
+                    <div class="submission-card">
+                        <img src="${sub.image}" alt="Screenshot" class="submission-image">
+                        <div class="submission-content">
+                            <div class="submission-header">
+                                <div class="submission-title">${sub.type}</div>
+                                <span class="status-badge status-${sub.status}">${sub.status}</span>
+                            </div>
+                            <div class="submission-date">${sub.date}</div>
+                            <div class="submission-notes"><strong>Course:</strong> ${sub.course}</div>
+                            <div class="submission-notes" style="margin-top: 8px;">${sub.notes || 'No additional notes'}</div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>`;
+        }
+
+        function handleSubmission(e) {
+            e.preventDefault();
+
+            const type = document.getElementById('submissionType').value;
+            const course = document.getElementById('submissionCourse').value;
+            const imageInput = document.getElementById('submissionImage');
+            const notes = document.getElementById('submissionNotes').value;
+
+            const file = imageInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+                const submission = {
+                    id: Date.now(),
+                    type: type,
+                    course: course,
+                    image: event.target.result,
+                    notes: notes,
+                    date: new Date().toLocaleDateString(),
+                    status: 'pending',
+                    studentId: currentUser.id,
+                    studentName: currentUser.name
+                };
+
+                userSubmissions.push(submission);
+                localStorage.setItem('userSubmissions', JSON.stringify(userSubmissions));
+
+                // Also add to admin submissions
+                let adminSubmissions = JSON.parse(localStorage.getItem('submissions')) || [];
+                adminSubmissions.push({
+                    id: submission.id,
+                    name: currentUser.name,
+                    studentId: currentUser.id,
+                    email: currentUser.email,
+                    course: course,
+                    date: submission.date,
+                    image: submission.image,
+                    status: 'pending',
+                    notes: notes
+                });
+                localStorage.setItem('submissions', JSON.stringify(adminSubmissions));
+
+                // Reset form
+                document.getElementById('submissionForm').reset();
+                alert('✓ Screenshot submitted successfully! Admin will review it shortly.');
+                switchSection('submissions');
+                updateStats();
+                renderRecentSubmissions();
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function switchSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            event.target.closest('.sidebar-item').classList.add('active');
+
+            if (sectionId === 'overview') {
+                updateStats();
+                renderRecentSubmissions();
+            }
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = '/Front-end/index.html';
+            }
+        }
+    </script>
+</body>
+</html>

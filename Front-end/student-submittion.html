@@ -4,9 +4,70 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Register Payment - RUPP Payment Tracking</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
         <style>
             :root{ --accent:#28527a; --accent-2:#58a4b0; --bg:#f3f6f8; --card:#fff; --muted:#566270 }
             html,body{ height:100%; margin:0; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; background:var(--bg); color:#222 }
+            
+            /* Header */
+            header {
+                background: linear-gradient(to right, var(--accent), #7a1b0c);
+                color: white;
+                padding: 15px 30px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            }
+            
+            header h1 {
+                margin: 0;
+                font-size: 24px;
+            }
+            
+            .header-controls {
+                display: flex;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            .user-status {
+                color: white;
+                font-size: 14px;
+                text-align: right;
+            }
+            
+            .btn-header {
+                padding: 10px 20px;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 13px;
+                transition: all 0.3s ease;
+            }
+            
+            .btn-dashboard {
+                background: #58a4b0;
+                color: white;
+            }
+            
+            .btn-dashboard:hover {
+                background: #3d8b97;
+                transform: translateY(-2px);
+            }
+            
+            .btn-logout {
+                background: #dc3545;
+                color: white;
+            }
+            
+            .btn-logout:hover {
+                background: #c82333;
+                transform: translateY(-2px);
+            }
+            
             .container{ max-width:880px; margin:36px auto; background:var(--card); padding:28px; border-radius:10px; box-shadow:0 8px 24px rgba(15,23,42,0.06) }
             h1{ color:var(--accent); margin:0 0 6px }
             p.lead{ color:var(--muted); margin:0 0 18px }
@@ -27,10 +88,27 @@
 
             footer{ text-align:center; color:var(--muted); font-size:0.9rem; margin-top:18px }
 
-            @media (max-width:700px){ .row{ flex-direction:column } }
+            @media (max-width:700px){ 
+                .row{ flex-direction:column }
+                header {
+                    flex-direction: column;
+                    gap: 15px;
+                    text-align: center;
+                }
+                .header-controls {
+                    width: 100%;
+                    justify-content: center;
+                }
+                .user-status {
+                    text-align: center;
+                }
+            }
         </style>
     </head>
     <body>
+        <!-- Header -->
+        <header id="header"></header>
+        
         <main class="container">
             <h1>Student Form </h1>
             <p class="lead">Fill the form below to register a payment submission. After submitting, an admin will verify your payment using the bank-provided transaction code.</p>
@@ -123,6 +201,45 @@
         </main>
 
         <script>
+            // Initialize
+            window.addEventListener('load', function() {
+                const user = JSON.parse(localStorage.getItem('currentUser'));
+                if (!user) {
+                    window.location.href = '/Front-end/index.html';
+                    return;
+                }
+                updateHeader(user);
+            });
+            
+            function updateHeader(user) {
+                const header = document.getElementById('header');
+                header.innerHTML = `
+                    <h1>📝 Student Payment Submission</h1>
+                    <div class="header-controls">
+                        <div class="user-status">
+                            <div style="font-weight: 600;">👤 ${user.name}</div>
+                            <div style="font-size: 12px; opacity: 0.9;">${user.id}</div>
+                        </div>
+                        <button class="btn-header btn-dashboard" onclick="goToDashboard()"><i class="fa fa-line-chart"></i> Payment Status</button>
+                        <button class="btn-header btn-logout" onclick="logout()"><i class="fa fa-sign-out"></i> Logout</button>
+                    </div>
+                `;
+            }
+            
+            function goToDashboard() {
+                const user = JSON.parse(localStorage.getItem('currentUser'));
+                if (user) {
+                    window.location.href = '/Front-end/student-payment-status.html';
+                }
+            }
+            
+            function logout() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('currentUser');
+                    window.location.href = '/Front-end/index.html';
+                }
+            }
+            
             // Simple client-side flow storing submissions in localStorage under 'rup_submissions'
             const form = document.getElementById('paymentForm');
             const result = document.getElementById('result');

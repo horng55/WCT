@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - RUPP Payment Tracking</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #002147;
+            --accent-dark: #7a1b0c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            margin: 0 auto 15px;
+        }
+
+        .login-header h1 {
+            font-size: 24px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--accent);
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.1);
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .role-button {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .role-button.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .role-button:hover {
+            border-color: var(--accent);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 33, 71, 0.3);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-signup {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-signup:hover {
+            background: #f5f5f5;
+        }
+
+        .toggle-text {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .toggle-text button {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .form-toggle {
+            display: none;
+        }
+
+        .form-toggle.active {
+            display: block;
+        }
+
+        .alert-message {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .alert-message.success {
+            background: #dcfce7;
+            color: #1b7a43;
+            border: 1px solid #1b7a43;
+            display: block;
+        }
+
+        .alert-message.error {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #dc2626;
+            display: block;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .demo-info {
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #666;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        .demo-info strong {
+            color: var(--accent);
+            display: block;
+            margin-top: 10px;
+        }
+
+        .demo-info code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            margin: 0 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <!-- Login Form -->
+            <div class="form-toggle active" id="loginForm">
+                <div class="login-header">
+                    <div class="logo">
+                        <img src="bb.avif" alt="RUPP Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <h1>RUPP Payment</h1>
+                    <p>Secure Login</p>
+                </div>
+
+                <div id="loginAlert" class="alert-message"></div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="color: #666; font-weight: 600; margin-bottom: 10px; display: block;">Login as:</label>
+                    <div class="role-selector">
+                        <button type="button" class="role-button active" onclick="selectRole('student', 'login')">
+                            <i class="fas fa-user"></i> Student
+                        </button>
+                        <button type="button" class="role-button" onclick="selectRole('admin', 'login')">
+                            <i class="fas fa-shield-alt"></i> Admin
+                        </button>
+                    </div>
+                </div>
+
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••••">
+                    </div>
+
+                    <button type="submit" class="btn-login" id="loginBtn">
+                        <span class="loading-spinner" id="loginSpinner"></span>
+                        Login
+                    </button>
+                </form>
+
+                <div class="toggle-text">
+                    Don't have an account? <button onclick="toggleForm()">Sign up here</button>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="form-toggle" id="signupForm">
+                <div class="login-header">
+                    <div class="logo">
+                        <img src="bb.avif" alt="RUPP Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                    </div>
+                    <h1>Create Account</h1>
+                    <p>Join RUPP Payment System</p>
+                </div>
+
+                <div id="signupAlert" class="alert-message"></div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="color: #666; font-weight: 600; margin-bottom: 10px; display: block;">Register as:</label>
+                    <div class="role-selector">
+                        <button type="button" class="role-button active" onclick="selectRole('student', 'signup')">
+                            <i class="fas fa-user"></i> Student
+                        </button>
+                        <button type="button" class="role-button" onclick="selectRole('admin', 'signup')">
+                            <i class="fas fa-shield-alt"></i> Admin
+                        </button>
+                    </div>
+                </div>
+
+                <form onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required placeholder="Your Full Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupStudentId">Student ID / Employee ID</label>
+                        <input type="text" id="signupStudentId" required placeholder="12345678">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" required placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required placeholder="••••••••" minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword2">Confirm Password</label>
+                        <input type="password" id="signupPassword2" required placeholder="••••••••" minlength="6">
+                    </div>
+
+                    <button type="submit" class="btn-login" id="signupBtn">
+                        <span class="loading-spinner" id="signupSpinner"></span>
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="toggle-text">
+                    Already have an account? <button onclick="toggleForm()">Login here</button>
+                </div>
+            </div>
+
+            <div class="demo-info">
+                <strong>Demo Credentials:</strong>
+                <code>student@rupp.edu</code> / <code>password123</code>
+                <br/>
+                <code>admin@rupp.edu</code> / <code>password123</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore.js"></script>
+
+    <script src="firebase-config.js"></script>
+    <script src="firebase-auth.js"></script>
+
+    <script>
+        let selectedLoginRole = 'student';
+        let selectedSignupRole = 'student';
+
+        function selectRole(role, form) {
+            const buttons = document.querySelectorAll(`#${form === 'login' ? 'loginForm' : 'signupForm'} .role-button`);
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.role-button').classList.add('active');
+
+            if (form === 'login') {
+                selectedLoginRole = role;
+            } else {
+                selectedSignupRole = role;
+            }
+        }
+
+        function toggleForm() {
+            document.getElementById('loginForm').classList.toggle('active');
+            document.getElementById('signupForm').classList.toggle('active');
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const btn = document.getElementById('loginBtn');
+            const spinner = document.getElementById('loginSpinner');
+            const alertBox = document.getElementById('loginAlert');
+
+            btn.disabled = true;
+            spinner.style.display = 'inline-block';
+            alertBox.textContent = '';
+            alertBox.className = 'alert-message';
+
+            try {
+                const result = await fbAuth.login(email, password);
+
+                if (result.success) {
+                    const profile = await fbAuth.loadUserProfile(result.uid);
+
+                    if (!profile) {
+                        throw new Error('User profile not found');
+                    }
+
+                    if (profile.role !== selectedLoginRole) {
+                        await firebase.auth().signOut();
+                        throw new Error(`This account is registered as ${profile.role}, not ${selectedLoginRole}`);
+                    }
+
+                    showAlert('Login successful!', 'success', 'loginAlert');
+                    setTimeout(() => {
+                        if (profile.role === 'student') {
+                            window.location.href = 'student-dashboard-firebase.html';
+                        } else {
+                            window.location.href = 'admin-firebase.html';
+                        }
+                    }, 1000);
+                } else {
+                    showAlert(result.error, 'error', 'loginAlert');
+                }
+            } catch (error) {
+                showAlert(error.message, 'error', 'loginAlert');
+            } finally {
+                btn.disabled = false;
+                spinner.style.display = 'none';
+            }
+        }
+
+        async function handleSignup(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('signupName').value;
+            const studentId = document.getElementById('signupStudentId').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const password2 = document.getElementById('signupPassword2').value;
+            const btn = document.getElementById('signupBtn');
+            const spinner = document.getElementById('signupSpinner');
+            const alertBox = document.getElementById('signupAlert');
+
+            if (password !== password2) {
+                showAlert('Passwords do not match', 'error', 'signupAlert');
+                return;
+            }
+
+            btn.disabled = true;
+            spinner.style.display = 'inline-block';
+            alertBox.textContent = '';
+            alertBox.className = 'alert-message';
+
+            try {
+                const result = await fbAuth.register(email, password, {
+                    name: name,
+                    studentId: studentId,
+                    role: selectedSignupRole
+                });
+
+                if (result.success) {
+                    showAlert('Account created successfully! Redirecting...', 'success', 'signupAlert');
+                    setTimeout(() => {
+                        if (selectedSignupRole === 'student') {
+                            window.location.href = 'student-dashboard-firebase.html';
+                        } else {
+                            window.location.href = 'admin-firebase.html';
+                        }
+                    }, 1500);
+                } else {
+                    showAlert(result.error, 'error', 'signupAlert');
+                }
+            } catch (error) {
+                showAlert(error.message, 'error', 'signupAlert');
+            } finally {
+                btn.disabled = false;
+                spinner.style.display = 'none';
+            }
+        }
+
+        function showAlert(message, type, elementId) {
+            const alertBox = document.getElementById(elementId);
+            alertBox.textContent = message;
+            alertBox.className = `alert-message ${type}`;
+        }
+    </script>
+</body>
+</html>
